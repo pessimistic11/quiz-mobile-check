@@ -1,9 +1,9 @@
-const prefix='mayuan-quiz-pages-',cacheName=prefix+'578446ac996df791';
-const root=new URL('./',self.location).href,allowed=new Set(['','index.html','login-87493a501560d3dc.js','practice-9e5ffebbef76b123.bin','local.html'].map(s=>root+s));
+const prefix='mayuan-quiz-pages-',cacheName=prefix+'b1cbae3291ffa979';
+const root=new URL('./',self.location).href,allowed=new Set(['','index.html','login-d3da8f6550ec3eee.js','practice-da113d6f6151a7bc.bin','local.html'].map(s=>root+s));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  try{
    const cache=await caches.open(cacheName);
-   await cache.addAll([root,root+'login-87493a501560d3dc.js',root+'practice-9e5ffebbef76b123.bin']);
+   await cache.addAll([new Request(root,{cache:'reload'}),root+'login-d3da8f6550ec3eee.js',root+'practice-da113d6f6151a7bc.bin']);
  }catch{}
  await self.skipWaiting();
 })()));
@@ -22,7 +22,7 @@ self.addEventListener('fetch',event=>{
    const control=new AbortController();
    const timer=saved?setTimeout(()=>control.abort(),3900):null;
    try{
-     const result=await fetch(req,{signal:control.signal});
+     const result=await fetch(req,{signal:control.signal,cache:k===root?'no-cache':req.cache});
      if(result.ok){try{await cache.put(k,result.clone())}catch{}}
      return result.ok||!saved?result:saved;
    }catch{return saved||new Response('首次加载题库需要联网，请恢复网络后刷新。',{status:503,headers:{'content-type':'text/plain; charset=utf-8'}})}
