@@ -1,9 +1,9 @@
-const prefix='mayuan-quiz-pages-',cacheName=prefix+'5dc743d5dde13f8f';
-const root=new URL('./',self.location).href,allowed=new Set(['','index.html','login-25f5af47718a8162.js','practice-fc1f3f26be2a7016.bin','local.html'].map(s=>root+s));
+const prefix='mayuan-quiz-pages-',cacheName=prefix+'cc09efb3aa25744c';
+const root=new URL('./',self.location).href,allowed=new Set(['','index.html','login-2cb0cdcf48beef6e.js','practice-836fd0cb614507a0.bin','local.html'].map(s=>root+s));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  try{
    const cache=await caches.open(cacheName);
-   await cache.addAll([new Request(root,{cache:'reload'}),root+'login-25f5af47718a8162.js',root+'practice-fc1f3f26be2a7016.bin']);
+   await cache.addAll([new Request(root,{cache:'reload'}),root+'login-2cb0cdcf48beef6e.js',root+'practice-836fd0cb614507a0.bin']);
  }catch{}
  await self.skipWaiting();
 })()));
